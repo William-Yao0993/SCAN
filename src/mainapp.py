@@ -58,7 +58,7 @@ class MainApp:
                     except Exception as e: 
                         messagebox.showerror(title='Run Tab Error', message=f'Something unexpected happens: {e}. Please report on GitHub or author')
                 case 2: # Result
-                    if (self.statistics is None) and (len(self.statistics) !=0):
+                    if (self.statistics is None) or (len(self.statistics) == 0):
                         messagebox.showerror(title='Visualisation Failure',message='Fail to load the statistics, please rerun the model')
                     else:
                         self.plots = draw_distribution_plots(self.statistics,FOLDER_ID,[STOMATA_DENSITY+f'({self.sb_unit}²)',STOMATA_SIZE+f'({self.sb_unit}²)',PORE_SIZE+f'({self.sb_unit}²)'],self.sb_unit)

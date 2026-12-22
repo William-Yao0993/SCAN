@@ -104,7 +104,7 @@ def masks_calculator(masks,ratio_to_unit,shape=None):
         Return:
         ndarray with shape N, e.g.   ndarray([s1_in_mm2,s2_in_mm2,...])
     '''
-    if masks is None:
+    if masks is None or masks.data.numel() == 0:
          return np.zeros(1) # No Masks Given -> size is 0 
     elif shape is not None:
          orig_x,orig_y = shape

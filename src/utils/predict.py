@@ -57,7 +57,7 @@ def predict_with_threads(dir_path,run_pore,conf,sb_lenth,sb_unit,sb_pxl, threads
                 #print(result)
                 statistics.extend(result)
             except Exception as e:
-                warnings.warn(e)
+                warnings.warn(str(e))
                 return None
     print(f'{threads_count} threads prediction time : {time.time() - start_time}', flush=True)
     return pd.DataFrame(statistics)
